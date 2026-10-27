@@ -12,7 +12,7 @@ const loadingMessages = [
     "Dialing up...",
     "Downloading more RAM...",
     "Counting the pixels...",
-    "Uhhh....",
+    "Uhhhhhhhhhh....",
     "Why's this taking so long?",
     "Almost there! (Probably)",
     "Loading the loading screen...",
@@ -122,8 +122,13 @@ if (aboutMeButton) {
     })
 }
 
-if (window.location.search == "?showScreen") {
+if (window.location.search == "?showScreen-s") {
     hideScreen.classList.add("hidden")
     siteContent.classList.remove("hidden")
     loadingScreen.style.display = "none"
+}
+
+if (window.location.search == "?showScreen") {
+    hideScreen.classList.add("hidden")
+    siteContent.classList.remove("hidden")
 }
