@@ -4,12 +4,10 @@ I'll be honest, I don't know what to put here. But welcome, i guess. This is my 
 It's got a long way to go before I am fully happy with it, but I hope you enjoy it!
 (Just add "?showScreen" to view content)
 
-current version: v3.3
+current version: v3.3.1
 
 changelog:
 
--Added BSOD
+-Fixed loading screen gap
 
--Added Webring iframe and became member (pending)
-
--Added window test
+-Fixed title

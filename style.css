@@ -35,6 +35,10 @@ body {
     overflow: hidden;
     transition: opacity 2s ease;
     z-index: 999;
+    top: 0;
+    left: 0;
+    object-fit: cover;
+    position: fixed;
 }
 
 .loading-screen.hidden {
@@ -196,6 +200,7 @@ nav {
     width: 400;
     display: none;
     background-color: #090909;
+    z-index: 101;
 }
 
 .BSOD {
