@@ -6,6 +6,19 @@ const desktop = document.querySelector(".desktop")
 const hideScreen = document.querySelector(".hideScreen")
 const stopButton = document.querySelector(".stopButton")
 const aboutMeButton = document.querySelector(".aboutMeButton")
+const aboutMeWindow = document.querySelector(".aboutMeWindow")
+const BSODTarget = 777777
+const BSODKey = 'l';
+let BSODTriggered = false;
+const BSOD = document.querySelector(".BSOD")
+const BSODTimer = setInterval(() => {
+    const BSODn = Math.floor(Math.random() * 1000000) + 1;
+
+    if (BSODn === BSODTarget) {
+        clearInterval(BSODTimer);
+        triggerBSOD();
+    }
+}, 1000);
 const loadingTime = Math.floor(Math.random() * (30000 - 7000 + 1)) + 7000;
 const loadingMessages = [
     "Loading...",
@@ -115,11 +128,7 @@ if (stopButton) {
 }
 
 if (aboutMeButton) {
-    const scream = new Audio("assets/scream.mp3")
-    aboutMeButton.addEventListener("click", () => {
-        scream.currentTime = 0;
-        scream.play()
-    })
+    aboutMeWindow.style.display = "show"
 }
 
 if (window.location.search == "?showScreen-s") {
@@ -131,4 +140,17 @@ if (window.location.search == "?showScreen-s") {
 if (window.location.search == "?showScreen") {
     hideScreen.classList.add("hidden")
     siteContent.classList.remove("hidden")
+}
+
+document.addEventListener('keydown', (l) => {
+    if (l.key === BSODKey) triggerBSOD();
+});
+
+function triggerBSOD() {
+    if (BSODTriggered) return;
+    BSODTriggered = true;
+    clearInterval(BSODTimer)
+    console.log('uh oh...')
+    BSOD.style.display = 'block'
+    setTimeout(() => location.reload(), 6500);
 }
