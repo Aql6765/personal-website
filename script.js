@@ -43,7 +43,7 @@ const loadingMessagesDone = [
     "Now Serving: 69.",
     "You actually waited?",
     "You should've just skipped.",
-    `${loadingTime / 1000} seconds is too much.`
+    `${loadingTime / 1000} seconds was too much.`
 ]
 const loadingMessagesSkipped = [
     "Why you so impatient?",

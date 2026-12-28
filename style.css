@@ -47,7 +47,7 @@ body {
     align-items: center;
     transform: translateY(-20px);
     gap: 2px;
-    color: lightseagreen;
+    color: #93dd1d;
 }
 
 .loading-skip {
@@ -67,7 +67,7 @@ body {
 }
 
 .link-style1 {
-    color: lightseagreen;
+    color: #93dd1d;
     text-decoration: underline;
 }
 
