@@ -3,6 +3,7 @@ const loadingText = document.querySelector(".loading-text")
 const loadingSkip = document.querySelector(".loading-skip")
 const siteContent = document.querySelector(".site-content")
 const loadingTime = Math.floor(Math.random() * (30000 - 7000 + 1)) + 7000;
+console.log(loadingTime)
 const hideScreen = document.querySelector(".hideScreen")
 const BSODTarget = 777777
 const BSODKey = 'l';
@@ -70,32 +71,16 @@ const loadingMessagesSkipped = [
     "Why can't you wait?",
     `Come on, it was only gonna be ${loadingTime / 1000} seconds!`
 ]
+
 const loadingTextChange = setInterval(() => {
     loadingText.textContent = loadingMessages[Math.floor(Math.random() * loadingMessages.length)];
 }, 1500)
 
-siteContent.classList.add("hidden")
-history.scrollRestoration = "manual";
-window.scrollTo(0, 0)
-
-if (window.location.search == "?skipLoading") {
+if (window.location.search == "?showScreen-s") {
+    hideScreen.classList.add("hidden")
     siteContent.classList.remove("hidden")
-    loadingScreen.style.display = "none";
-    document.body.style.overflow = "scroll";
+    loadingScreen.style.display = "none"
 }
-else {
-    setTimeout(() => {
-        clearInterval(loadingTextChange)
-        loadingText.textContent = loadingMessagesDone[Math.floor(Math.random() * loadingMessagesDone.length)];
-        loadingScreen.classList.add("hidden")
-        setTimeout(() => {
-            siteContent.classList.remove("hidden")
-            loadingScreen.style.display = "none"
-            document.body.style.overflow = "scroll";
-        }, 2000)
-    }, loadingTime)
-}
-
 
 if (loadingSkip) {
     loadingSkip.addEventListener("click", () => {
@@ -110,16 +95,30 @@ if (loadingSkip) {
     })
 }
 
-if (window.location.search == "?showScreen-s") {
-    hideScreen.classList.add("hidden")
-    siteContent.classList.remove("hidden")
-    loadingScreen.style.display = "none"
-}
-
 if (window.location.search == "?showScreen") {
     hideScreen.classList.add("hidden")
     siteContent.classList.remove("hidden")
     history.replaceState(null, '', window.location.pathname + window.location.hash);
+    setTimeout(() => {
+        clearInterval(loadingTextChange)
+        loadingText.textContent = loadingMessagesDone[Math.floor(Math.random() * loadingMessagesDone.length)];
+        loadingScreen.classList.add("hidden")
+        setTimeout(() => {
+            siteContent.classList.remove("hidden")
+            loadingScreen.style.display = "none"
+            document.body.style.overflow = "scroll";
+        }, 2000)
+    }, loadingTime)
+}
+
+siteContent.classList.add("hidden")
+history.scrollRestoration = "manual";
+window.scrollTo(0, 0)
+
+if (window.location.search == "?skipLoading") {
+    siteContent.classList.remove("hidden")
+    loadingScreen.style.display = "none";
+    document.body.style.overflow = "scroll";
 }
 
 document.addEventListener('keydown', (l) => {

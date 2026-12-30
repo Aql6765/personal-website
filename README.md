@@ -1,19 +1,18 @@
 ![Hackatime](https://hackatime.hackclub.com/api/v1/badge/U0BLMDEHKT2/Aql6765/personal-website)
 
+link: <alpy.zip>
 
-I'll be honest, I don't know what to put here. But welcome, i guess. This is my website, there's nothing much to it. 
-It's got a long way to go before I am fully happy with it, but I hope you enjoy it!
+Hey! This is my little website! It is VERY WIP but i hope you like it :3
 
-current version: v3
+To run locally (you creep):
+1. clone the repo
+2. just open index.html (or whatever to access it at localhost but dont ask me because i dont use it :>)
+3. profit???
+
+current version: v3.1
 
 changelog:
 
--Added "welcome screen" to tell people it is a WIP
+-Updated welcome screen so loading starts only when you click the show screen button
 
--Added BSOD easter egg
-
--Changed fonts (Or Lemmen and Phantom Sans)
-
--Changed loading animation
-
--Removed "preV3" prefixed files (no longer needed)
+-Updated README (now hopefully good to ship)
