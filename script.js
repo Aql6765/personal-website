@@ -3,6 +3,19 @@ const loadingText = document.querySelector(".loading-text")
 const loadingSkip = document.querySelector(".loading-skip")
 const siteContent = document.querySelector(".site-content")
 const loadingTime = Math.floor(Math.random() * (30000 - 7000 + 1)) + 7000;
+const hideScreen = document.querySelector(".hideScreen")
+const BSODTarget = 777777
+const BSODKey = 'l';
+let BSODTriggered = false;
+const BSOD = document.querySelector(".BSOD")
+const BSODTimer = setInterval(() => {
+    const BSODn = Math.floor(Math.random() * 1000000) + 1;
+
+    if (BSODn === BSODTarget) {
+        clearInterval(BSODTimer);
+        triggerBSOD();
+    }
+}, 1000);
 const loadingMessages = [
     "Loading...",
     "Dialing up...",
@@ -21,7 +34,7 @@ const loadingMessages = [
     "Procrastinating...",
     "Adding more salt...",
     "The line is long...",
-    "Hope you're having a good day :)",
+    "Hope you're having a good day :3",
     "Vibe check",
     "Adding sparkles",
     "Wait did you take a ticket?",
@@ -30,7 +43,7 @@ const loadingMessages = [
     "Tbh, it's not worth it",
     "You're still here?",
     "Touch grass.",
-    "You are: number 69 in line.",
+    "You are: #000069 in line.",
     "You are NOT the father.",
     `You shouldn't wait ${loadingTime / 1000} seconds for this.`
 ]
@@ -64,7 +77,6 @@ const loadingTextChange = setInterval(() => {
 siteContent.classList.add("hidden")
 history.scrollRestoration = "manual";
 window.scrollTo(0, 0)
-console.log(window.location.search)
 
 if (window.location.search == "?skipLoading") {
     siteContent.classList.remove("hidden")
@@ -96,4 +108,32 @@ if (loadingSkip) {
             document.body.style.overflow = "scroll";
         }, 2000)
     })
+}
+
+if (window.location.search == "?showScreen-s") {
+    hideScreen.classList.add("hidden")
+    siteContent.classList.remove("hidden")
+    loadingScreen.style.display = "none"
+}
+
+if (window.location.search == "?showScreen") {
+    hideScreen.classList.add("hidden")
+    siteContent.classList.remove("hidden")
+    history.replaceState(null, '', window.location.pathname + window.location.hash);
+}
+
+document.addEventListener('keydown', (l) => {
+    if (l.key === BSODKey) triggerBSOD();
+});
+
+function triggerBSOD() {
+    if (BSODTriggered) return;
+    BSODTriggered = true;
+    clearInterval(BSODTimer)
+    console.log('uh oh...')
+    BSOD.style.display = 'block'
+    setTimeout(() => {
+        location.reload();
+        window.location.replace(window.location.pathname + window.location.hash);
+    }, 6500);
 }

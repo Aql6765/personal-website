@@ -4,24 +4,45 @@
 <head>
     <link rel="stylesheet" href="style.css" />
     <script src="script.js" defer></script>
-    <title>Alpie.me</title>
+    <title>Alpy.zipbomb :3</title>
     <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
     <meta charset="UTF-8" />
 </head>
 
 <body>
+    <img src="assets/BSOD.png" class="BSOD" />
+    <div class="hideScreen">
+        <p>Hey! This website isn't ready yet, but if you want to see it anyway, click the link below!</p>
+        <br>
+        <a href="?showScreen" class="link-style1">Click here to see the website</a>
+        <br>
+        <a href="https://github.com/Aql6765/personal-website" class="link-style1">Click here to see the repo</a>
+    </div>
     <div class="loading-screen">
         <div class="loading-content">
-            <svg width="65" height="65" fill="#93dd1d" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12,1A11,11,0,1,0,23,12,11,11,0,0,0,12,1Zm0,20a9,9,0,1,1,9-9A9,9,0,0,1,12,21Z" />
-                <rect x="11" y="6" rx="1" width="2" height="7">
-                    <animateTransform attributeName="transform" type="rotate" dur="9s" values="0 12 12;360 12 12"
-                        repeatCount="indefinite" />
-                </rect>
-                <rect x="11" y="11" rx="1" width="2" height="9">
-                    <animateTransform attributeName="transform" type="rotate" dur="0.75s" values="0 12 12;360 12 12"
-                        repeatCount="indefinite" />
-                </rect>
+            <svg fill="#93dd1d" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <filter id="spinner-gF00">
+                        <feGaussianBlur in="SourceGraphic" stdDeviation="1.5" result="y" />
+                        <feColorMatrix in="y" mode="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 18 -7"
+                            result="z" />
+                        <feBlend in="SourceGraphic" in2="z" />
+                    </filter>
+                </defs>
+                <g filter="url(#spinner-gF00)">
+                    <circle cx="4" cy="12" r="3">
+                        <animate attributeName="cx" calcMode="spline" dur="0.75s" values="4;9;4"
+                            keySplines=".56,.52,.17,.98;.56,.52,.17,.98" repeatCount="indefinite" />
+                        <animate attributeName="r" calcMode="spline" dur="0.75s" values="3;8;3"
+                            keySplines=".56,.52,.17,.98;.56,.52,.17,.98" repeatCount="indefinite" />
+                    </circle>
+                    <circle cx="15" cy="12" r="8">
+                        <animate attributeName="cx" calcMode="spline" dur="0.75s" values="15;20;15"
+                            keySplines=".56,.52,.17,.98;.56,.52,.17,.98" repeatCount="indefinite" />
+                        <animate attributeName="r" calcMode="spline" dur="0.75s" values="8;3;8"
+                            keySplines=".56,.52,.17,.98;.56,.52,.17,.98" repeatCount="indefinite" />
+                    </circle>
+                </g>
             </svg>
             <p class="loading-text">Loading...</p>
             <br>
@@ -41,12 +62,14 @@
         <br>
         <br>
         <h2 style="font-size: 20px;">About me:</h2>
-        <p>My name is Alp and I am a student at International School Hilversum, in the Netherlands.</p>
-        <p>I am a member of hack club, and this website is practice for coding, and made from the workshop.</p>
+        <p>I'm Alp, a student at International School Hilversum, in the Netherlands.</p>
+        <!--p> (Don't want my parents seeing this part, will uncomment sometime) I pretty much collect neurotypes and labels like pokemon, and currently I identify as an aegoficto aroace,
+            demifluid twink. I'm also what you may call neurospicy :33 Also a furry with a sona in the making!</p-->
+        <p>I'm a member of Hack Club, and this website is practice for coding, made from the website workshop.</p>
         <p style="font-size: 8px;">Psst, it's a REALLY cool place, check them out at <a href="https://hackclub.com"
                 class="link-style1">this
                 link</a> it's very fun!</p>
-        <p>there's more coming, but this is all the info for now.</p>
+        <p>There's more coming, but this is all the info for now.</p>
         <p>There is a lot I don't feel safe saying, so don't ask.</p>
         <br>
         <br>
@@ -72,8 +95,8 @@
         <br>
         <br>
         <p style="font-size: 20px;"><b>Contact:</b></p>
-        <p>uhh @Aql6765 i guess? it's the same pretty much everywhere.</p>
-        <p>Discord is the best way to reach me.</p>
+        <p>uhh @aql i guess? it's the same pretty much everywhere, but maybe @aql6765.</p>
+        <p>Slack is the best way to reach me.</p>
         <img src="assets/YOUBI.png" style="width: 100px;" />
     </div>
 </body>
