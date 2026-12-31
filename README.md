@@ -13,10 +13,12 @@ To run locally (you creep):
 
 Made with <3 by @aql for PHANTOM. Originally following the workshop, but now mine (>:3). AI used only to start off ( this was my first real piece of code) and solve weird problems like the loading text changing the svg size!
 
-current version: v3.2alpha
+current version: v3.2alpha-2
 
 changelog:
 
--Added placeholder background
+-Added ctx stuff and placeholder fillRect
 
--Added seed generator and put it in local storage so everybody gets their own background
+-Made it so the canvas resizes according to its actual size on the screen and the screen's pixel ratio
+
+-Fixed problems of canvas not following transition (loading screen had no background) and ?showScreen-s not allowing scrolling

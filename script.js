@@ -2,6 +2,9 @@ const loadingScreen = document.querySelector(".loading-screen")
 const loadingText = document.querySelector(".loading-text")
 const loadingSkip = document.querySelector(".loading-skip")
 const siteContent = document.querySelector(".site-content")
+const bgCanvas = document.querySelector(".bgCanvas");
+const ctx = bgCanvas.getContext("2d");
+const dpr = window.devicePixelRatio || 1;
 const loadingTime = Math.floor(Math.random() * (30000 - 7000 + 1)) + 7000;
 const bgSeed = Math.floor(Math.random() * 999999999) + 1;
 const hideScreen = document.querySelector(".hideScreen")
@@ -75,6 +78,8 @@ const loadingMessagesSkipped = [
 const loadingTextChange = setInterval(() => {
     loadingText.textContent = loadingMessages[Math.floor(Math.random() * loadingMessages.length)];
 }, 1500)
+bgCanvas.width = bgCanvas.clientWidth * dpr;
+bgCanvas.height = bgCanvas.clientHeight * dpr;
 
 if (seed === null) {
     seed = bgSeed;
@@ -85,6 +90,9 @@ siteContent.classList.add("hidden")
 history.scrollRestoration = "manual";
 window.scrollTo(0, 0)
 Number(seed);
+ctx.scale(dpr, dpr);
+ctx.fillStyle = "#93dd1d"
+ctx.fillRect(500, 250, 25, 25);
 
 if (loadingSkip) {
     loadingSkip.addEventListener("click", () => {
@@ -101,7 +109,6 @@ if (loadingSkip) {
 
 if (window.location.search == "?showScreen") {
     hideScreen.classList.add("hidden")
-    siteContent.classList.remove("hidden")
     history.replaceState(null, '', window.location.pathname + window.location.hash);
     setTimeout(() => {
         clearInterval(loadingTextChange)
@@ -120,6 +127,7 @@ if (window.location.search == "?showScreen-s") {
     clearInterval(loadingTextChange)
     siteContent.classList.remove("hidden")
     loadingScreen.style.display = "none"
+    document.body.style.overflow = "scroll";
 }
 
 document.addEventListener('keydown', (l) => {
