@@ -3,7 +3,6 @@ const loadingText = document.querySelector(".loading-text")
 const loadingSkip = document.querySelector(".loading-skip")
 const siteContent = document.querySelector(".site-content")
 const loadingTime = Math.floor(Math.random() * (30000 - 7000 + 1)) + 7000;
-console.log(loadingTime)
 const hideScreen = document.querySelector(".hideScreen")
 const BSODTarget = 777777
 const BSODKey = 'l';
@@ -71,16 +70,9 @@ const loadingMessagesSkipped = [
     "Why can't you wait?",
     `Come on, it was only gonna be ${loadingTime / 1000} seconds!`
 ]
-
 const loadingTextChange = setInterval(() => {
     loadingText.textContent = loadingMessages[Math.floor(Math.random() * loadingMessages.length)];
 }, 1500)
-
-if (window.location.search == "?showScreen-s") {
-    hideScreen.classList.add("hidden")
-    siteContent.classList.remove("hidden")
-    loadingScreen.style.display = "none"
-}
 
 if (loadingSkip) {
     loadingSkip.addEventListener("click", () => {
@@ -115,10 +107,10 @@ siteContent.classList.add("hidden")
 history.scrollRestoration = "manual";
 window.scrollTo(0, 0)
 
-if (window.location.search == "?skipLoading") {
+if (window.location.search == "?showScreen-s") {
+    hideScreen.classList.add("hidden")
     siteContent.classList.remove("hidden")
-    loadingScreen.style.display = "none";
-    document.body.style.overflow = "scroll";
+    loadingScreen.style.display = "none"
 }
 
 document.addEventListener('keydown', (l) => {

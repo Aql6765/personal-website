@@ -1,18 +1,22 @@
 ![Hackatime](https://hackatime.hackclub.com/api/v1/badge/U0BLMDEHKT2/Aql6765/personal-website)
 
-link: <alpy.zip>
+![a screenshot!](assets/sshot.png)
 
-Hey! This is my little website! It is VERY WIP but i hope you like it :3
+link: [alpy.zip](https://alpy.zip)
+
+Hey! This is my little personal website! It is VERY WIP but i hope you like it :3 
 
 To run locally (you creep):
 1. clone the repo
-2. just open index.html (or whatever to access it at localhost but dont ask me because i dont use it :>)
-3. profit???
+2. just open index.html no dependencies needed! (or whatever to access it at localhost but dont ask me because i dont use it :>)
+3. idk do whatever you do with an offline copy of people's websites
 
-current version: v3.1
+Made with <3 by @aql for PHANTOM. Originally following the workshop, but now mine (>:3). AI used only to start off ( this was my first real piece of code) and solve weird problems like the loading text changing the svg size!
+
+current version: v3.1.1
 
 changelog:
 
--Updated welcome screen so loading starts only when you click the show screen button
+-Updated README (now hopefully ACTUALLY good to ship)
 
--Updated README (now hopefully good to ship)
+-Cleaned up js and about section
