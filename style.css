@@ -26,8 +26,19 @@
     font-style: italic;
 }
 
-img {
-    width: 375px;
+.bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 100vw;
+    opacity: 0.4;
+    z-index: -1;
+    pointer-events: none;
+}
+
+h1 {
+    font-family: 'Or Lemmen';
 }
 
 body {
@@ -40,12 +51,14 @@ body {
     align-items: center;
     flex-direction: column;
     overflow: hidden;
+    z-index: 10;
 }
 
 .site-content {
     opacity: 1;
     pointer-events: auto;
     transition: opacity 1s ease;
+    z-index: 20;
 }
 
 .site-content.hidden {
@@ -118,8 +131,9 @@ body {
 }
 
 .nav-link {
-    color: inherit;
-    font-family: 'Geist'
+    color: #93dd1d;
+    font-family: 'Or Lemmen';
+    text-decoration: none;
 }
 
 .hideScreen {

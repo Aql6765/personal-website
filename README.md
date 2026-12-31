@@ -13,8 +13,10 @@ To run locally (you creep):
 
 Made with <3 by @aql for PHANTOM. Originally following the workshop, but now mine (>:3). AI used only to start off ( this was my first real piece of code) and solve weird problems like the loading text changing the svg size!
 
-current version: v3.1.2
+current version: v3.2alpha
 
 changelog:
 
--Added zip file. now its actually an alpy.zip :3
+-Added placeholder background
+
+-Added seed generator and put it in local storage so everybody gets their own background

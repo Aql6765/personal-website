@@ -3,6 +3,7 @@ const loadingText = document.querySelector(".loading-text")
 const loadingSkip = document.querySelector(".loading-skip")
 const siteContent = document.querySelector(".site-content")
 const loadingTime = Math.floor(Math.random() * (30000 - 7000 + 1)) + 7000;
+const bgSeed = Math.floor(Math.random() * 999999999) + 1;
 const hideScreen = document.querySelector(".hideScreen")
 const BSODTarget = 777777
 const BSODKey = 'l';
@@ -16,6 +17,7 @@ const BSODTimer = setInterval(() => {
         triggerBSOD();
     }
 }, 1000);
+let seed = localStorage.getItem("bgSeed");
 const loadingMessages = [
     "Loading...",
     "Dialing up...",
@@ -74,6 +76,16 @@ const loadingTextChange = setInterval(() => {
     loadingText.textContent = loadingMessages[Math.floor(Math.random() * loadingMessages.length)];
 }, 1500)
 
+if (seed === null) {
+    seed = bgSeed;
+    localStorage.setItem("bgSeed", bgSeed);
+}
+
+siteContent.classList.add("hidden")
+history.scrollRestoration = "manual";
+window.scrollTo(0, 0)
+Number(seed);
+
 if (loadingSkip) {
     loadingSkip.addEventListener("click", () => {
         clearInterval(loadingTextChange)
@@ -103,12 +115,9 @@ if (window.location.search == "?showScreen") {
     }, loadingTime)
 }
 
-siteContent.classList.add("hidden")
-history.scrollRestoration = "manual";
-window.scrollTo(0, 0)
-
 if (window.location.search == "?showScreen-s") {
     hideScreen.classList.add("hidden")
+    clearInterval(loadingTextChange)
     siteContent.classList.remove("hidden")
     loadingScreen.style.display = "none"
 }
